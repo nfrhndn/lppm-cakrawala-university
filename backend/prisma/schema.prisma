@@ -1,0 +1,68 @@
+// Generator Prisma Client
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+// Koneksi ke Supabase PostgreSQL
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Model User
+model User {
+  id          Int           @id @default(autoincrement())
+  name        String
+  email       String        @unique
+  password    String
+  role        Role          @default(DOSEN) // ADMIN | DOSEN | MAHASISWA
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  penelitian  Penelitian[]
+  publikasi   Publikasi[]
+}
+
+// Model Penelitian
+model Penelitian {
+  id           Int       @id @default(autoincrement())
+  judul        String
+  abstrak      String?
+  tahun        Int
+  linkPDF      String?
+  status       Status    @default(PENDING) // PENDING | APPROVED | REJECTED
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  userId       Int
+  user         User      @relation(fields: [userId], references: [id])
+}
+
+// Model Publikasi
+model Publikasi {
+  id           Int       @id @default(autoincrement())
+  judul        String
+  deskripsi    String?
+  tahun        Int
+  linkPDF      String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  userId       Int
+  user         User      @relation(fields: [userId], references: [id])
+}
+
+// ENUM untuk Role dan Status
+enum Role {
+  ADMIN
+  DOSEN
+  MAHASISWA
+}
+
+enum Status {
+  PENDING
+  APPROVED
+  REJECTED
+}

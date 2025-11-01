@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    /* Struktur Folder */
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    /* Target dan Modul */
+    "target": "ES2020",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+
+    /* TypeScript Environment */
+    "lib": ["ES2020"],
+    "types": ["node"],
+
+    /* Output Options */
+    "sourceMap": true,
+    "declaration": false,
+
+    /* Strict Type Checking */
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"],
+  "exclude": ["node_modules"]
+}
